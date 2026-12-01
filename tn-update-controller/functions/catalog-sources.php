@@ -67,7 +67,7 @@ function tnuc_hub_check() {
     if (!tnuc_authorised()) { return new WP_Error('permission', 'You cannot check plugin updates.'); }
     $registry = tnuc_catalog_registry_refresh();
     if (is_wp_error($registry)) { return $registry; }
-    $catalogs = $registry['catalogs']; $selected = tnuc_catalog_selection(); $errors = [];
+    $catalogs = $registry['catalogs']; $selected = tnuc_effective_catalog_selection(); $errors = [];
     // The controller is always checked, even when Techn is not subscribed.
     $techn = tnuc_refresh();
     if (is_wp_error($techn)) { $errors[] = $techn->get_error_message(); }
@@ -113,7 +113,7 @@ function tnuc_hub_current_key(string $key): string {
     if (count($parts) !== 2) { return $key; }
     $catalogs = tnuc_catalogs();
     $catalog = $catalogs[$parts[0]] ?? null;
-    return $catalog && in_array($parts[0], tnuc_catalog_selection(), true) ? $catalog['collection'] . ':' . $parts[1] : $key;
+    return $catalog && in_array($parts[0], tnuc_effective_catalog_selection(), true) ? $catalog['collection'] . ':' . $parts[1] : $key;
 }
 
 function tnuc_hub_wporg_slug(string $file): string {
@@ -214,7 +214,12 @@ function tnuc_hub_policy_issue(array $entry, array $release, string $collection,
 }
 
 function tnuc_hub_items(): array {
-    $catalogs = tnuc_catalogs(); $selected = tnuc_catalog_selection(); $installed = tnuc_plugins(); $native = tnuc_hub_native_updates(); $items = []; $owned = [plugin_basename(TNUC_FILE) => true];
+    $catalogs = tnuc_catalogs(); $selected = tnuc_effective_catalog_selection(); $installed = tnuc_plugins(); $native = tnuc_hub_native_updates(); $items = []; $owned = [plugin_basename(TNUC_FILE) => true];
+    if (tnuc_as_controller_active()) {
+        foreach (asuc_registry() as $entry) { if (isset($entry['file'])) { $owned[$entry['file']] = true; } }
+        foreach ((array) (asuc_catalogue()['plugins'] ?? []) as $entry) { if (isset($entry['file'])) { $owned[$entry['file']] = true; } }
+        $owned[plugin_basename(ASUC_FILE)] = true;
+    }
     $editions = [];
     foreach ($selected as $id) { if (isset($catalogs[$id])) { $editions[] = $catalogs[$id]; } }
     usort($editions, static function ($left, $right) {

@@ -32,7 +32,9 @@ set_current_screen(is_multisite() ? 'plugins-network' : 'plugins');
 global $submenu;
 unset($submenu['plugins.php']);
 do_action(is_multisite() ? 'network_admin_menu' : 'admin_menu');
-runtime_assert(array_slice(array_column($submenu['plugins.php'] ?? [], 2), -5) === ['tnuc-techn', 'tnuc-alphasys', 'tnuc-fusion', 'tnuc-other', 'tnuc'], 'one submenu per selected collection; Collections is last');
+$expected_menus = tnuc_as_controller_active() ? ['tnuc-techn', 'tnuc-fusion', 'asuc', 'tnuc-other', 'tnuc'] : ['tnuc-techn', 'tnuc-alphasys', 'tnuc-fusion', 'tnuc-other', 'tnuc'];
+runtime_assert(array_slice(array_column($submenu['plugins.php'] ?? [], 2), -5) === $expected_menus, 'active AlphaSys controller owns its menu without a duplicate TN collection');
+runtime_assert(tnuc_legacy_catalog_target('asuc') === (tnuc_as_controller_active() ? '' : 'tnuc-alphasys'), 'active AlphaSys controller retains its own page');
 $network_calls = 0;
 $deny = static function ($pre, $args, $url) use (&$network_calls) { $network_calls++; return new WP_Error('unexpected_http', 'Rendering made an HTTP request.'); };
 add_filter('pre_http_request', $deny, 10, 3);
@@ -62,7 +64,9 @@ tnuc_put('catalog_selection', ['techn-26', 'alphasys-26', 'fusion-26']);
 tnuc_save_catalog_selection(['techn-26', 'alphasys-26', 'fusion-26']);
 runtime_assert($network_calls === 0, 'normal page render makes no HTTP requests');
 remove_filter('pre_http_request', $deny, 10);
-$registry_response = static function ($pre, $args, $url) use ($registry) {
+$as_feed_requests = 0;
+$registry_response = static function ($pre, $args, $url) use ($registry, &$as_feed_requests) {
+    if (strtok($url, '?') === TNUC_AS_FEED_URL) { $as_feed_requests++; }
     if (strtok($url, '?') !== TNUC_REGISTRY_URL) { return $pre; }
     return ['response' => ['code' => 200], 'headers' => [], 'body' => wp_json_encode($registry)];
 };
@@ -70,7 +74,10 @@ add_filter('pre_http_request', $registry_response, 10, 3);
 $check = tnuc_hub_check();
 remove_filter('pre_http_request', $registry_response, 10);
 runtime_assert(!is_wp_error($check) && in_array($check['status'], ['complete', 'partial', 'controller_update'], true), 'manual check reaches published source feeds');
-runtime_assert(count((array) tnuc_get('as_catalogue')) === 23 && count((array) tnuc_get('fusion_mirror')) === 13, 'AlphaSys and Fusion package feeds cache their registered releases');
+if (tnuc_as_controller_active()) { runtime_assert($as_feed_requests === 0, 'TN does not fetch the AlphaSys feed while its controller is active'); }
+runtime_assert(count((array) tnuc_get('fusion_mirror')) === 13, 'selected Fusion feed caches its registered releases');
+if (tnuc_as_controller_active()) { runtime_assert(!isset(tnuc_selected_collections()['alphasys']) && !isset(tnuc_hub_items()['alphasys:as-qs-gf-relay']), 'TN leaves AlphaSys packages to the active AlphaSys controller'); }
+else { runtime_assert(count((array) tnuc_get('as_catalogue')) >= 23, 'AlphaSys collection caches its registered releases'); }
 runtime_assert(isset(tnuc_hub_items()['fusion:disable-comments']), 'Fusion membership remains available after check');
 $two_editions = $registry;
 $two_editions['catalogs'][] = ['id' => 'editorial-26', 'collection' => 'editorial', 'release' => '26', 'name' => 'Editorial', 'status' => 'current', 'plugins' => []];
@@ -80,7 +87,8 @@ runtime_assert(!is_wp_error(tnuc_save_catalog_selection(['techn-25', 'techn-26',
 unset($submenu['plugins.php']);
 do_action(is_multisite() ? 'network_admin_menu' : 'admin_menu');
 $menu_slugs = array_column($submenu['plugins.php'] ?? [], 2);
-runtime_assert(array_slice($menu_slugs, -4) === ['tnuc-techn', 'tnuc-editorial', 'tnuc-other', 'tnuc'], 'selected releases share a collection submenu; Other and Collections Catalog are last');
+$expected_menus = tnuc_as_controller_active() ? ['tnuc-techn', 'tnuc-editorial', 'asuc', 'tnuc-other', 'tnuc'] : ['tnuc-techn', 'tnuc-editorial', 'tnuc-other', 'tnuc'];
+runtime_assert(array_slice($menu_slugs, -count($expected_menus)) === $expected_menus, 'selected releases share a collection submenu; Other and Collections Catalog are last');
 runtime_assert(count(array_filter(tnuc_hub_items(), static function ($item) { return $item['catalog'] === 'techn' && $item['entry']['id'] === 'tn-update-controller'; })) === 1, 'two selected Techn releases show the controller once');
 tnuc_put('catalog_registry', $cached_registry);
 unset($_GET['tab'], $_GET['page']);

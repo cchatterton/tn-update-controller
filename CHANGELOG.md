@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.10 - 2026-12-01
+
+- Let an active AlphaSys controller own its plugin menu, catalogue and update actions without a duplicate TN collection screen.
+- Preserve saved AlphaSys collection selections so TN can resume that collection if the AlphaSys controller is deactivated.
+
 ## 0.10.9 - 2026-11-22
 
 - Prevent an uninstalled GitHub plugin from appearing as a card without a verified installable release.

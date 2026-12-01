@@ -18,7 +18,7 @@ Release metadata stays with its package source. Techn and AlphaSys entries use t
 
 ## Ownership and coexistence
 
-The existing Techn release publisher continues to verify Techn-authored packages and publish `catalogue.json`. AlphaSys continues to publish its own release feed; Fusion continues to publish its mirror index. The Collections Catalog registry chooses which verified plugin identities belong to each release and can add new collections without changing the menu code. During migration, the separate AlphaSys and Fusion controllers can remain active; retire them only after the shared controller and their client integrations have been checked on the site. See [discovery and exceptions](docs/DISCOVERY.md).
+The existing Techn release publisher continues to verify Techn-authored packages and publish `catalogue.json`. AlphaSys continues to publish its own release feed; Fusion continues to publish its mirror index. The Collections Catalog registry chooses which verified plugin identities belong to each release and can add new collections without changing the menu code. When the separate AlphaSys controller is active, its AlphaSys Plugins screen owns that catalogue and its package actions. TN hides its duplicate AlphaSys collection and keeps the site's saved selection for later use if the separate controller is deactivated. The controllers can remain active together. See [discovery and exceptions](docs/DISCOVERY.md).
 
 ## Performance
 

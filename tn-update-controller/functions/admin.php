@@ -11,11 +11,13 @@ function tnuc_menu(): void {
 }
 function tnuc_finalize_plugin_menus(): void {
     if (is_multisite() && !is_network_admin()) { return; }
-    foreach (['asuc', 'fusion-plugins', 'tn-other-plugins'] as $slug) { remove_submenu_page('plugins.php', $slug); }
+    foreach (['fusion-plugins', 'tn-other-plugins'] as $slug) { remove_submenu_page('plugins.php', $slug); }
+    if (!tnuc_as_controller_active()) { remove_submenu_page('plugins.php', 'asuc'); }
     global $submenu;
     if (empty($submenu['plugins.php'])) { return; }
     $last = [];
     foreach (tnuc_selected_collections() as $collection => $name) { $last[] = 'tnuc-' . $collection; }
+    if (tnuc_as_controller_active()) { $last[] = 'asuc'; }
     $last[] = 'tnuc-other'; $last[] = 'tnuc';
     $items = $submenu['plugins.php']; $submenu['plugins.php'] = [];
     foreach ($items as $item) { if (!in_array((string) ($item[2] ?? ''), $last, true)) { $submenu['plugins.php'][] = $item; } }
@@ -29,6 +31,7 @@ function tnuc_disable_legacy_plugin_menu_order(): void {
 }
 function tnuc_legacy_catalog_target(string $page): string {
     if ($page === 'tnuc' || $page === 'tnuc-other') { return ''; }
+    if ($page === 'asuc' && tnuc_as_controller_active()) { return ''; }
     if ($page === 'tn-other-plugins') { return 'tnuc-other'; }
     $selected_collections = tnuc_selected_collections();
     if (strpos($page, 'tnuc-') === 0 && isset($selected_collections[substr($page, 5)])) { return ''; }

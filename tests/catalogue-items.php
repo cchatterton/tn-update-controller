@@ -79,3 +79,23 @@ route_assert($items['fusion:disable-comments']['release_id'] === 'fusion-26', 'n
 route_assert(isset($items['fusion:old-only']) && $items['fusion:old-only']['release_id'] === 'fusion-25', 'older release contributes its exclusive plugin to the same collection');
 route_assert(tnuc_hub_current_key('fusion-25:disable-comments') === 'fusion:disable-comments', 'old release update keys resolve to the collection item');
 route_assert(!isset($items['other:disable-comments/disable-comments.php']), 'Other excludes plugins represented in either selected edition');
+
+// When the separate AlphaSys controller is active, TN retains the saved
+// subscription but must leave all AlphaSys catalogue and actions to it.
+define('ASUC_VERSION', '0.9.5');
+define('ASUC_FILE', '/plugins/as-update-controller/as-update-controller.php');
+$GLOBALS['alpha_active'] = true;
+function asuc_available() { return $GLOBALS['alpha_active']; }
+function asuc_registry() { return ['as-qs-gf-relay' => ['file' => 'as-qs-gf-relay/as-qs-gf-relay.php']]; }
+function asuc_catalogue() { return ['plugins' => ['as-update-controller' => ['file' => 'as-update-controller/as-update-controller.php']]]; }
+$GLOBALS['options']['catalog_registry'] = $published_registry;
+$GLOBALS['options']['catalog_selection'] = ['techn-27', 'alphasys-26', 'fusion-26'];
+$GLOBALS['installed']['as-qs-gf-relay/as-qs-gf-relay.php'] = ['Name' => 'AS QS GF Relay', 'Version' => '0.1.0', 'Author' => 'AlphaSys'];
+route_assert(tnuc_catalog_selection() === ['techn-27', 'alphasys-26', 'fusion-26'], 'saved AlphaSys selection is preserved');
+route_assert(tnuc_effective_catalog_selection() === ['techn-27', 'fusion-26'], 'active AlphaSys controller owns its collection');
+route_assert(!isset(tnuc_selected_collections()['alphasys']), 'TN hides the duplicate AlphaSys collection menu');
+$items = tnuc_hub_items();
+route_assert(!isset($items['alphasys:as-qs-gf-relay']) && !isset($items['other:as-qs-gf-relay/as-qs-gf-relay.php']), 'TN does not duplicate AlphaSys packages or actions');
+route_assert(isset($items['fusion:disable-comments']) && isset($items['techn:tn-update-controller']), 'Techn and Fusion collections remain available');
+$GLOBALS['alpha_active'] = false;
+route_assert(isset(tnuc_selected_collections()['alphasys']) && isset(tnuc_hub_items()['alphasys:as-qs-gf-relay']), 'saved AlphaSys collection returns when its controller is deactivated');

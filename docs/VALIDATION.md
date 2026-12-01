@@ -156,7 +156,3 @@ Standalone tests cover registry identity validation, source routing, catalogue c
 The disposable site was then converted to multisite. The controller network activated, retained network-wide subscription state, saved a new selection, and rendered **Plugin Catalogue** in Network Admin. CI syntax and standalone behaviour tests passed on PHP 7.4, 8.1 and 8.5. A full WordPress runtime on PHP 7.4 was not available locally.
 
 For 0.10.1, an explicit check cached WordPress.org details for the installed Other plugins. Classic Editor's download count and release-notes link rendered in Network Admin with zero HTTP requests during page rendering.
-
-## 0.10.10 coexistence check (2026-12-01)
-
-On a disposable WordPress installation, TN 0.10.10 and AS 0.9.5 were active together. The runtime collection test confirmed that TN leaves the AlphaSys menu, feed request and package actions to AS, while retaining the site's saved AlphaSys selection. Normal page rendering made zero HTTP requests. The cross-controller integration test confirmed separate brand catalogues, no overlapping registries, independent manual feed checks and no PHP function conflicts. With AS deactivated, the saved TN AlphaSys collection appeared again and its feed check passed. The standalone catalogue routing and registry tests passed, as did PHP syntax, ZIP root/version and git whitespace checks.

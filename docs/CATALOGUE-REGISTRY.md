@@ -23,4 +23,4 @@ Adding a plugin to a current collection release is an editorial change to the re
 
 For an editorial membership change between controller releases, update only the root registry and generated collection page, then publish them. Keep the bundled copy at its released revision. A site's next explicit check fetches the newer root registry and the package source feed.
 
-The AlphaSys controller remains a supported separate controller. While it is active, its AlphaSys Plugins screen owns its catalogue and update actions; TN hides its AlphaSys collection and excludes AlphaSys packages from Other. The site's saved AlphaSys selection remains available if the separate controller is deactivated. The Fusion and Other controller plugins are excluded from the initial releases and may still appear under Other during migration.
+The old AlphaSys, Fusion and Other controller plugins are excluded from the initial releases. During migration they may still be installed and will appear under Other. Retire them on a site only after its selected collections and client integrations have been verified in the shared controller.

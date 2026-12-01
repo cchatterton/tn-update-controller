@@ -19,23 +19,9 @@ function tnuc_catalog_selection(): array {
     return array_values(array_unique(array_merge(tnuc_default_catalog_selection(), $selected)));
 }
 
-/** An active AlphaSys controller owns its own catalogue and update actions. */
-function tnuc_as_controller_active(): bool {
-    return defined('ASUC_VERSION') && function_exists('asuc_available') && asuc_available();
-}
-
-function tnuc_effective_catalog_selection(): array {
-    $selected = tnuc_catalog_selection();
-    if (!tnuc_as_controller_active()) { return $selected; }
-    $catalogs = tnuc_catalogs();
-    return array_values(array_filter($selected, static function ($id) use ($catalogs) {
-        return ($catalogs[$id]['collection'] ?? '') !== 'alphasys';
-    }));
-}
-
 function tnuc_selected_catalogs(string $collection = ''): array {
     $catalogs = tnuc_catalogs(); $selected = [];
-    foreach (tnuc_effective_catalog_selection() as $id) {
+    foreach (tnuc_catalog_selection() as $id) {
         if (isset($catalogs[$id]) && ($collection === '' || $catalogs[$id]['collection'] === $collection)) { $selected[$id] = $catalogs[$id]; }
     }
     return $selected;
@@ -52,7 +38,7 @@ function tnuc_collection_name(string $collection, array $catalogs = []): string 
 }
 
 function tnuc_selected_collections(): array {
-    $catalogs = tnuc_catalogs(); $selected = tnuc_effective_catalog_selection(); $collections = [];
+    $catalogs = tnuc_catalogs(); $selected = tnuc_catalog_selection(); $collections = [];
     foreach ($catalogs as $id => $catalog) {
         if (in_array($id, $selected, true)) { $collections[$catalog['collection']] = tnuc_collection_name($catalog['collection'], $catalogs); }
     }

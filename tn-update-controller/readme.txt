@@ -3,7 +3,7 @@ Contributors:
 Tags: updates, plugins, catalog, techn
 Requires at least: 6.5
 Tested up to: 7.1.2
-Stable tag: 0.10.10
+Stable tag: 0.10.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ A collection release registry with shared collection screens and guided updates.
 
 == Description ==
 
-Collections Catalog lists the available releases. Techn 27 is current and selected by default on new sites; Techn 25, Techn 26, AlphaSys 26 and Fusion 26 remain available. At least one Techn release must remain selected so the controller can update. Each selected collection gets one Plugins submenu containing the unique plugins across its selected releases. When the separate AlphaSys controller is active, it owns the AlphaSys Plugins submenu and TN hides its duplicate AlphaSys collection. The saved selection remains available if that controller is later deactivated. Other Plugins is always available and shows installed plugins outside the selected collections. Publishing a new release does not change a site's saved selection or uninstall plugins from an older release.
+Collections Catalog lists the available releases. Techn 27 is current and selected by default on new sites; Techn 25, Techn 26, AlphaSys 26 and Fusion 26 remain available. At least one Techn release must remain selected so the controller can update. Each selected collection gets one Plugins submenu containing the unique plugins across its selected releases. Other Plugins is always available and shows installed plugins outside the selected collections. Publishing a new release does not change a site's saved selection or uninstall plugins from an older release.
 
 Plugins > Collections lists collection releases with checkboxes, Hosted or Mirrored type, a last updated date, and a link to each readable GitHub plugin list. Each collection and Other Plugins has Updates available and Catalog tabs, with grouped plugin cards and a modal update flow. Collection screens show the collection name without release numbers. Older Plugins submenu URLs redirect to the collection screen after a controller update. Explicit checks read the public registry, subscribed GitHub release feeds, the Fusion mirror index and WordPress's existing plugin update providers. Ordinary page rendering makes no metadata requests. GitHub packages are checked against their published SHA-256 and expected ZIP directory; native updates use WordPress's own package provider.
 
@@ -55,10 +55,6 @@ Terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-servi
 Privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
 == Changelog ==
-
-= 0.10.10 =
-* Leave the AlphaSys Plugins menu and its package actions to the active AlphaSys controller.
-* Keep saved AlphaSys collection selections for sites that later deactivate the separate controller.
 
 = 0.10.9 =
 * Show a new GitHub plugin in Catalog only after a matching verified release is available locally.

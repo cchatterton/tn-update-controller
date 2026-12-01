@@ -33,8 +33,11 @@ $techn = json_decode((string) file_get_contents($root . '/catalogue.json'), true
 $GLOBALS['techn_feed'] = ['plugins' => array_column($techn['plugins'], null, 'id')];
 $alpha = json_decode((string) file_get_contents($root . '/tests/fixtures/as-catalogue.json'), true);
 $fusion = json_decode((string) file_get_contents($root . '/tests/fixtures/fusion-index-v3.json'), true);
+$published_registry = json_decode((string) file_get_contents($root . '/catalogue-registry.json'), true);
+$GLOBALS['options']['catalog_registry'] = $published_registry;
 $catalogs = tnuc_catalogs();
 $GLOBALS['options'] = [
+    'catalog_registry' => $published_registry,
     'catalog_selection' => ['alphasys-26', 'fusion-26'],
     'as_catalogue' => tnuc_hub_validate_as_feed($alpha, $catalogs),
     'fusion_mirror' => tnuc_hub_validate_fusion_feed($fusion, $catalogs),
@@ -61,6 +64,7 @@ $stale_items = tnuc_hub_items();
 route_assert(!isset($stale_items['techn:tn-meeting-polls']), 'a new unverified GitHub release cannot render as an un-installable card');
 $GLOBALS['techn_feed'] = $verified_feed;
 route_assert(isset($items['alphasys:AS-Relevansi']) && !$items['alphasys:AS-Relevansi']['match'], 'AlphaSys collection lists an uninstalled plugin');
+route_assert(isset($items['alphasys:as-qs-gf-relay']) && tnuc_hub_eligible($items['alphasys:as-qs-gf-relay'], 'install'), 'AS QS GF Relay appears as an installable AlphaSys collection item');
 $expanded = json_decode((string) file_get_contents($root . '/catalogue-registry.json'), true);
 $fusion25 = current(array_filter($expanded['catalogs'], static function ($catalog) { return $catalog['id'] === 'fusion-26'; }));
 $fusion25['id'] = 'fusion-25'; $fusion25['release'] = '25'; $fusion25['year'] = '25'; $fusion25['name'] = 'Fusion'; $fusion25['status'] = 'supported';

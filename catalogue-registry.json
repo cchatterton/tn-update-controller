@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "catalogs": [
     {
       "id": "techn-27",
@@ -871,6 +871,19 @@
           "source": "github"
         },
         {
+          "id": "as-qs-gf-relay",
+          "name": "AS QS GF Relay",
+          "description": "Captures selected request attributes and populates Gravity Forms fields from first or latest values.",
+          "owner": "cchatterton",
+          "repo": "as-qs-gf-relay",
+          "file": "as-qs-gf-relay/as-qs-gf-relay.php",
+          "slug": "as-qs-gf-relay",
+          "asset": "as-qs-gf-relay.zip",
+          "author": "AlphaSys",
+          "beta": true,
+          "source": "github"
+        },
+        {
           "id": "as-qs-relay",
           "name": "AS QS Relay",
           "description": "Maintains a first-party JSON cookie of tracked query-string touchpoints over time.",
@@ -1053,7 +1066,7 @@
           "source": "github"
         }
       ],
-      "last_updated": "2026-11-15"
+      "last_updated": "2026-12-01"
     },
     {
       "id": "fusion-26",

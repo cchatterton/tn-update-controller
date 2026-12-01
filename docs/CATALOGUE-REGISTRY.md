@@ -1,6 +1,6 @@
 # Collections Catalog registry
 
-`catalogue-registry.json` is the public directory of collection releases. The identical bundled copy at `tn-update-controller/data/catalogue-registry.json` lets the screen render without a network request. An explicit **Check for updates** replaces the site's cached copy only after validation.
+`catalogue-registry.json` is the public directory of collection releases. The bundled copy at `tn-update-controller/data/catalogue-registry.json` lets the screen render without a network request before its first check. The public registry may have a newer revision; an explicit **Check for updates** replaces the site's cached copy only after validation. New collection members therefore do not require a controller package update.
 
 Each release has an ID such as `fusion-26`, a collection key, a collection `name` such as `Fusion`, a two-digit `release` such as `26`, type, status, `last_updated` date, optional notice, and a fixed list of plugin identities. The matching `year` field remains temporarily so earlier controller versions can read the registry and discover their own update. Type is `hosted` for direct GitHub packages or `mirrored` for mirror packages. `last_updated` records when membership, status, or notice changed; it does not track individual plugin package releases. Sites can select multiple releases. Each selected collection gets one Plugins submenu containing unique plugins across its selected releases. New installations select the latest current Techn release by default, and a Techn release containing the controller must remain selected. Publishing another release does not alter valid saved choices.
 
@@ -15,10 +15,12 @@ The registry records **membership**, not the latest version. When multiple selec
 1. Copy the current release to a new year and review every member. Keep, replace, add or drop plugins deliberately.
 2. Set the new release to `current` and the former current release to `supported` or `archive_planned`. Write a short notice when a transition needs explanation.
 3. Keep the former release's membership unchanged. Retain archived releases in the registry so subscribed sites can still identify their choice.
-4. Update `last_updated` on every changed release and increase the root `revision`. Write the same JSON to both registry paths.
+4. Update `last_updated` on every changed release and increase the root `revision`. Update the bundled copy when releasing a new controller package.
 5. Run `python3 scripts/render-catalogs.py` and `php tests/catalogue-registry.php`, then publish the root registry and generated Markdown pages together.
 6. Verify the public raw JSON and the readable GitHub pages against the intended release list before releasing the controller ZIP.
 
 Adding a plugin to a current collection release is an editorial change to the registry. The package must first have a verified version in its source feed or, for native-only plugins, a working WordPress update provider. Publishing a new package version for an existing member changes the source feed and does not change collection membership.
+
+For an editorial membership change between controller releases, update only the root registry and generated collection page, then publish them. Keep the bundled copy at its released revision. A site's next explicit check fetches the newer root registry and the package source feed.
 
 The old AlphaSys, Fusion and Other controller plugins are excluded from the initial releases. During migration they may still be installed and will appear under Other. Retire them on a site only after its selected collections and client integrations have been verified in the shared controller.

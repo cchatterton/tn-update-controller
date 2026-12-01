@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-01T00:17:07.875440+00:00",
+  "published_at": "2026-11-28T04:52:32.243251+00:00",
   "plugins": [
     {
       "id": "TN-Exploitation-Audit",
@@ -576,14 +576,14 @@
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.10.10",
-      "tag": "v0.10.10",
+      "version": "0.10.9",
+      "tag": "v0.10.9",
       "requires": "6.5",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "TN Update Controller 0.10.10\n\n- When AS Update Controller is active, leave the AlphaSys Plugins menu and package actions to it. TN hides its duplicate AlphaSys collection and does not fetch the AlphaSys release feed.\n- Keep the site's saved AlphaSys collection selection. If AS Update Controller is deactivated, TN resumes the selected collection.\n\nAfter updating TN Update Controller, run Check for updates again to refresh the selected collections.\n",
-      "sha256": "2b2983c8172faff942569197749240e742dc98dd7c195c06e0d4c589ec982e48"
+      "body": "TN Update Controller 0.10.9\n\n- Hide uninstalled GitHub plugins from the Catalog until a matching verified release is available locally.\n- Reject curated Techn collection entries without a matching verified release feed entry during publication.\n\nAfter updating the controller, run Check for updates again to refresh the verified release feed. TN Meeting Polls 0.1.1 will then show an Install button in the Techn 27 catalog.\n",
+      "sha256": "4f2480c7e1e197860a728f56e4452a8bba4c30d0e8a429131707251193ea4521"
     },
     {
       "id": "tn-user-management",

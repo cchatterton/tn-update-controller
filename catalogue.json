@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-11-28T04:52:32.243251+00:00",
+  "published_at": "2026-12-04T21:47:13.330158+00:00",
   "plugins": [
     {
       "id": "TN-Exploitation-Audit",
@@ -257,19 +257,19 @@
       "asset": "tn-echo.zip",
       "author": "Techn",
       "name": "TN-Echo",
-      "description": "A callable expression engine for WordPress content, with no automatic content rewriting.",
+      "description": "Echo 27 block and theme functions for Handlebars-style WordPress content templates.",
       "beta": true,
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,
-      "version": "0.1.0",
-      "tag": "v0.1.0",
+      "version": "0.2.0",
+      "tag": "v0.2.0",
       "requires": "7.0",
       "requires_php": "7.4",
       "dependencies": [],
       "controller_api": 1,
-      "body": "## TN-Echo 0.1.0\n\n- Added a callable Echo expression engine with `my`, `option`, and `cookie` branches.\n- Added ACF-aware post and term metadata lookup, array selectors, and output formats.\n- Added explicit adapters for supported legacy AlphaBlock, AlphaCard, and Magic Card tokens.\n- Added language and integration documentation and Techn Update Controller client integration.\n\nActivation does not rewrite content or change existing blocks. Existing AlphaBlock and Card renderers remain authoritative until separately migrated. The Magic Card adapter covers common scalar expressions; its richer gallery, content, and legacy CPT-onomies behaviour remains in Magic Card for now.\n",
-      "sha256": "b4d57b4f27c2a468d87bffcfccaa7a35a44d597e9fe2a95435deda93639e9d77"
+      "body": "## 0.2.0 - 2026-12-05\n\n- Added the Echo 27 block with nested blocks and server-side template rendering.\n- Added `tne_render_template()` with Handlebars-style interpolation, `if`, `each`, `else`, and selected inline helpers.\n- Preserved the existing expression API and explicit legacy adapters.\n",
+      "sha256": "ee7b00cc9439f119e994a9883c70115017f0c7db4bceb5a3071ce073d8c8c721"
     },
     {
       "id": "tn-environments",

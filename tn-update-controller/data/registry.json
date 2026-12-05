@@ -382,6 +382,10 @@
     "beta": false,
     "reason": "Audited legacy compatibility and/or reviewed readiness override."
   },
+  "tn-post-families": {
+    "beta": false,
+    "reason": "Reviewed readiness: stable as of v1.1.4."
+  },
   "tn-update-controller": {
     "id": "tn-update-controller",
     "owner": "cchatterton",

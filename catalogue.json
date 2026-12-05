@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "published_at": "2026-12-04T21:47:13.330158+00:00",
+  "published_at": "2026-12-05T01:31:49.558457+00:00",
   "plugins": [
     {
       "id": "TN-Exploitation-Audit",
@@ -460,7 +460,7 @@
       "author": "Techn",
       "name": "TN Post Families",
       "description": "Navigate parent, child and sibling posts in the WordPress editor.",
-      "beta": true,
+      "beta": false,
       "exclusive": false,
       "allowed_domains": [],
       "include_subdomains": false,

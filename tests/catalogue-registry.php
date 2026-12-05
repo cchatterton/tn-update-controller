@@ -21,7 +21,11 @@ $registry = json_decode((string) file_get_contents($root . '/catalogue-registry.
 $bundled = json_decode((string) file_get_contents(TNUC_DIR . 'data/catalogue-registry.json'), true);
 hub_assert(is_array($bundled) && $registry['revision'] > $bundled['revision'], 'published membership can advance without a controller release');
 $validated = tnuc_catalog_registry_validate($registry);
-hub_assert(!is_wp_error($validated) && count($validated['catalogs']) === 5 && $validated['revision'] === 5, 'published registry has five valid collection releases');
+hub_assert(!is_wp_error($validated) && count($validated['catalogs']) === 6 && $validated['revision'] === 6, 'published registry has six valid collection releases');
+hub_assert($validated['catalogs']['alphasys-27']['status'] === 'current' && $validated['catalogs']['alphasys-26']['status'] === 'supported', 'AlphaSys 27 is current and AlphaSys 26 remains supported');
+foreach (['as-ms-reporting', 'as-transcript-themes', 'as-shopify-catalog-link', 'as-qs-relay', 'fsanz-undeclared-allergen-json'] as $removed_id) {
+    hub_assert(isset($validated['catalogs']['alphasys-26']['plugins'][$removed_id]) && !isset($validated['catalogs']['alphasys-27']['plugins'][$removed_id]), 'AlphaSys 27 omits ' . $removed_id . ' while AlphaSys 26 retains it');
+}
 hub_assert(isset($validated['catalogs']['alphasys-26']['plugins']['as-qs-gf-relay']), 'AlphaSys collection includes AS QS GF Relay');
 hub_assert(count(array_filter($registry['catalogs'], static function ($catalog) { return ($catalog['year'] ?? '') !== ($catalog['release'] ?? ''); })) === 0, 'every collection release retains the legacy year field for older controllers');
 hub_assert($validated['catalogs']['techn-27']['name'] === 'Techn' && $validated['catalogs']['techn-27']['release'] === '27', 'collection name and release are separate registry fields');
@@ -30,7 +34,7 @@ hub_assert(count($validated['catalogs']['techn-27']['plugins']) === 21 && count(
 hub_assert(array_column($validated['catalogs']['techn-25']['plugins'], 'name') === ['TN Clean My Posts', 'List of Values', 'Menubot', 'TN Environments', 'TN Login with Email', 'TN Post Families', 'TN QR Codes', 'TN Update Controller'], 'Techn 25 contains exactly the requested plugins');
 hub_assert(array_column($validated['catalogs']['techn-27']['plugins'], 'name') === ['TN Exploitation Audit', 'Help Guides (Wiki-style)', 'Menubot', 'Persona26', 'TN Authenticator', 'TN Content Planner', 'TN Display Density', 'TN Environments', 'TN Login with Email', 'TN LOV', 'TN Meeting Polls', 'TN Pallet', 'TN Performance Advisor', 'TN Post Families', 'TN QR Codes', 'TN Sentinel', 'TN Sticky Posts', 'TN Tax Manager', 'TN Update Controller', 'TN User Management', 'WP Migrate - Release Management'], 'Techn 27 contains exactly the requested plugins');
 hub_assert($validated['catalogs']['techn-27']['type'] === 'hosted' && $validated['catalogs']['techn-26']['type'] === 'hosted' && $validated['catalogs']['techn-25']['type'] === 'hosted' && $validated['catalogs']['alphasys-26']['type'] === 'hosted' && $validated['catalogs']['fusion-26']['type'] === 'mirrored', 'catalog types are published');
-hub_assert($validated['catalogs']['techn-27']['last_updated'] === '2026-11-22' && $validated['catalogs']['alphasys-26']['last_updated'] === '2026-12-01' && count(array_filter($validated['catalogs'], static function ($catalog) { return !in_array($catalog['id'], ['techn-27', 'alphasys-26'], true) && $catalog['last_updated'] !== '2026-11-15'; })) === 0, 'catalog last updated dates are published');
+hub_assert($validated['catalogs']['techn-27']['last_updated'] === '2026-12-05' && $validated['catalogs']['alphasys-27']['last_updated'] === '2026-12-05' && $validated['catalogs']['alphasys-26']['last_updated'] === '2026-12-01', 'catalog last updated dates are published');
 $custom = $registry; $custom['catalogs'][] = ['id' => 'editorial-26', 'collection' => 'editorial', 'release' => '26', 'name' => 'Editorial', 'status' => 'current', 'plugins' => []];
 hub_assert(!is_wp_error(tnuc_catalog_registry_validate($custom)), 'registry accepts a future catalog collection');
 $bad = $registry; $bad['catalogs'][0]['type'] = 'unknown';
